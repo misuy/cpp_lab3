@@ -1,9 +1,15 @@
-#include <iostream>
+#include "rgb_yuv_planar.hpp"
 #include "thread_pool.hpp"
+#include <iostream>
+
+#define BENCH_ITERS 256
 
 int main(void) {
-    ThreadPool<std::function<int (void)>, int> tp;
-    for (int i = 0; i < 10; i++) {
-        std::future<int> f = tp.dispatch_task([i] { std::cout << std::this_thread::get_id() << ' ' << i << '\n'; return i; });
-    }
+  std::vector<size_t> convert_sizes;
+  size_t size = 32;
+  while (size <= 1048576) {
+    convert_sizes.push_back(size);
+    size *= 2;
+  }
+  rgb_yuv_planar_convert_bench(convert_sizes, BENCH_ITERS);
 }

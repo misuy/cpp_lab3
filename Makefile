@@ -1,5 +1,5 @@
 CXX := g++
-CXXFLAGS := -Wall -Wextra -pedantic -std=c++17
+CXXFLAGS := -Wall -Wextra -pedantic -std=c++17 -march=native
 
 SRCDIR := src
 OBJDIR := obj
@@ -24,7 +24,10 @@ $(BINDIR):
 $(OBJDIR):
 	mkdir -p $(OBJDIR)
 
+format:
+	find $(SRCDIR) -iname '*.hpp' -o -iname '*.cpp' | xargs clang-format -i
+
 clean:
 	rm -rf $(OBJDIR) $(BINDIR)
 
-.PHONY: all clean
+.PHONY: all clean format
